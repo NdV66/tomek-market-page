@@ -2,9 +2,9 @@ import { Translations } from './translations';
 
 export const PL: Translations = {
     meta: {
-        title: 'Kram Tomka: rzemiosło i rekonstrukcja historyczna',
+        title: 'Kram Tomka: namioty i biżuteria historyczna na zamówienie',
         description:
-            'Namioty historyczne, biżuteria i stolarka na zamówienie. Wierne odtwórstwo średniowiecza i XVIII wieku.',
+            'Namioty historyczne, mosiężne szpilki, skóra i stolarka na zamówienie. Zielona Góra, wysyłka na cały świat.',
     },
     nav: {
         label: 'Główna nawigacja',
@@ -24,7 +24,7 @@ export const PL: Translations = {
         { title: 'Stolarka', img: 'craft3' },
     ],
     about: {
-        title: 'Cześć!',
+        title: 'Cześć! Jestem rzemieślnikiem i rekonstruktorem',
         description:
             'Mam na imię <strong>Tomek</strong> i jestem <strong>rzemieślnikiem</strong> oraz <strong>odtwórcą historycznym</strong>. Moja przygoda ze światem rekonstrukcji historycznych trwa już dość długo, od 2008 roku. Pierwszy kontakt z tym niezwykłym hobby miałem w Świebodzinie, mojej rodzinnej miejscowości. To niewielkie miasteczko w województwie lubuskim, w zachodniej Polsce. Miejsce to, chociaż mało znane, ma do zaoferowania bardzo wiele: liczne zabytki i bogate zbiory muzealne. Nic więc dziwnego, że tak szybko odnalazłem w sobie nowe zainteresowania. Z biegiem czasu zacząłem sam naprawiać czy tworzyć swój sprzęt, a <strong>pasja do rzemiosła</strong> pozostała ze mną do dzisiaj.',
         preSummary:
@@ -33,16 +33,16 @@ export const PL: Translations = {
             'Rzemieślnik, rekonstruktor i inżynier: takie słowa najlepiej do mnie pasują. Specjalizuję się głównie w wiernym odtwórstwie dwóch fascynujących epok: średniowiecza (przede wszystkim okresu okołogrunwaldzkiego) i XVIII wieku w Ameryce.',
     },
     together: {
-        title: 'Zróbmy coś razem!',
+        title: 'Rękodzieło historyczne na zamówienie',
         description:
             'Chodzi Ci po głowie nowy pomysł? W muzeum była ta śliczna szpilka z jadeitem i nie możesz przestać o niej myśleć? A może potrzebujesz nowych strzał? Nie straszne mi są żadne wyzwania. W moich projektach zajmuję się różnorodnymi dziedzinami: od precyzyjnego osadzania topora po uszycie dużego namiotu. Daj mi znać i razem stworzymy coś niesamowitego.',
         summary: 'Nowy namiot albo stelaż? Szpilki do chusty? A może fibula? Dla mnie nie ma rzeczy niemożliwych.',
         imgDescription: 'Mój prywatny pawilon jednomasztowy po remoncie, 2023.',
     },
     work: {
-        title: 'Jak pracuję?',
+        title: 'Jak wygląda zamówienie?',
         description:
-            'Przede wszystkim <strong>profesjonalnie</strong>. Na każdym etapie dbam o <strong>jakość</strong> moich realizacji i wyznaję starą zasadę, że <strong>trwałość i jakość</strong> wyrobów są najlepszą wizytówką rzemieślnika. Twój projekt będzie zatem w najlepszych rękach! Zależy mi także na płynnej komunikacji, więc często informuję o postępach prac czy dalszych planach.',
+            'Przede wszystkim <strong>profesjonalnie</strong>. Na każdym etapie dbam o <strong>jakość</strong> moich realizacji i wyznaję starą zasadę, że <strong>trwałość i jakość</strong> wyrobów są najlepszą wizytówką rzemieślnika. Twój projekt będzie zatem w najlepszych rękach! Zależy mi także na płynnej komunikacji, więc często informuję o postępach prac czy dalszych planach. Działam w Zielonej Górze, a zamówienia wysyłam na cały świat.',
         steps: [
             'Wstępna wycena na podstawie uzyskanych informacji',
             'Akceptacja wstępnej wyceny oraz orientacyjny termin rozpoczęcia realizacji',
@@ -52,7 +52,7 @@ export const PL: Translations = {
         ],
     },
     gallery: {
-        title: 'Moje projekty',
+        title: 'Namioty, biżuteria i stolarka historyczna',
         description:
             'Oto kilka zdjęć z realizacji projektów, na różnych etapach. Jeśli ciekawi Cię ich dalsza historia, koniecznie zerknij na mojego Facebooka.',
         action: 'Zobacz więcej',
@@ -67,12 +67,12 @@ export const PL: Translations = {
             { file: 4, title: 'Mosiężne szpilki z naturalną perłą rzeczną' },
             { file: 5, title: 'Mosiężne szpilki z naturalnym czerwonym jadeitem' },
             { file: 6, title: 'Piasta i napinacze liny do historycznego namiotu' },
-            { file: 7, title: 'Pasek z klamrą' },
-            { file: 8, title: 'Duży sakson, 4 m × 7 m' },
-            { file: 9, title: 'Bukłak w trakcie szycia' },
+            { file: 7, title: 'Skórzany pasek historyczny z klamrą' },
+            { file: 8, title: 'Namiot historyczny typu sakson, 4 m × 7 m' },
+            { file: 9, title: 'Skórzany bukłak w trakcie szycia' },
             { file: 10, title: 'Przelotka skórzana przyszyta do namiotu' },
             { file: 11, title: 'Mosiężne szpilki z naturalnym kamieniem' },
-            { file: 12, title: 'Namioty traperskie, XVIII wiek' },
+            { file: 12, title: 'Namioty traperskie z XVIII wieku (rekonstrukcja)' },
         ],
     },
     seeYou: 'Do zobaczenia na reko imprezie!',

@@ -63,18 +63,18 @@ test('navigation does not hide the section under the sticky header', async ({ pa
     const header = (await page.locator('app-site-header').boundingBox())!;
     const section = (await page.locator('#gallery').boundingBox())!;
     expect(section.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
-    await expect(page.getByRole('heading', { name: 'Moje projekty' })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'Namioty, biżuteria i stolarka historyczna' })).toBeInViewport();
 });
 
 test('gallery opens, moves and closes with the keyboard', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const dialog = page.getByRole('dialog');
 
-    await page.getByRole('button', { name: /Pasek z klamrą/ }).click();
-    await expect(dialog).toContainText('Pasek z klamrą');
+    await page.getByRole('button', { name: /pasek historyczny z klamrą/ }).click();
+    await expect(dialog).toContainText('pasek historyczny z klamrą');
 
     await page.keyboard.press('ArrowRight');
-    await expect(dialog).toContainText('Duży sakson');
+    await expect(dialog).toContainText('typu sakson');
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();

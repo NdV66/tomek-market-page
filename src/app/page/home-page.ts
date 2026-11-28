@@ -66,6 +66,8 @@ export class HomePage {
                     logo: `${SITE_URL}/img/logo.webp`,
                     description: seo.description,
                     email: LINKS.email,
+                    address: { '@type': 'PostalAddress', addressLocality: 'Zielona Góra', addressCountry: 'PL' },
+                    areaServed: 'Worldwide',
                     sameAs: [LINKS.facebook, LINKS.youtube],
                 });
         });
