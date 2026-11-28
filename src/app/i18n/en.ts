@@ -50,8 +50,6 @@ export const EN: Translations = {
             'Acceptance of the final quote and project execution',
             'Done! I ship your order, or you pick it up in person',
         ],
-        summary:
-            'Change of plans during the project? Don’t worry, it’s normal. That’s why I don’t require any advances or down payments: you pay only after I complete the order.',
     },
     gallery: {
         title: 'Meet my projects',
