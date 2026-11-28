@@ -50,8 +50,6 @@ export const PL: Translations = {
             'Akceptacja ostatecznej wyceny i wykonanie projektu',
             'Gotowe! Wysyłam zamówienie lub odbierasz je osobiście',
         ],
-        summary:
-            'Zmiana planów w trakcie trwania projektu? Nie martw się, to normalna sprawa. Dlatego nie wymagam żadnych zaliczek ani zadatków: płatność następuje dopiero po tym, jak wykonam zamówienie.',
     },
     gallery: {
         title: 'Moje projekty',

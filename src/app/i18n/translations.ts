@@ -15,7 +15,7 @@ export interface Translations {
     crafts: { title: string; img: string }[];
     about: { title: string; description: string; preSummary: string; summary: string };
     together: { title: string; description: string; summary: string; imgDescription: string };
-    work: { title: string; description: string; steps: string[]; summary: string };
+    work: { title: string; description: string; steps: string[] };
     gallery: {
         title: string;
         description: string;
