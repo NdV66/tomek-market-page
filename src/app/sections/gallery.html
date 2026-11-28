@@ -1,0 +1,31 @@
+<ul class="grid">
+    @for (photo of labels().photos; track photo.file) {
+        <li>
+            <button type="button" class="tile" (click)="open($index)" [attr.aria-label]="labels().open + ': ' + photo.title">
+                <img [src]="'img/thumbs/' + photo.file + '.webp'" width="600" height="600" loading="lazy" [alt]="photo.title" />
+                <span class="caption">{{ photo.title }}</span>
+            </button>
+        </li>
+    }
+</ul>
+
+<dialog
+    #dialog
+    (close)="onClosed()"
+    (click)="onDialogClick($event)"
+    (keydown.arrowLeft)="step(-1)"
+    (keydown.arrowRight)="step(1)"
+    [attr.aria-label]="current()?.title"
+>
+    @if (current(); as photo) {
+        <figure>
+            <img [src]="'img/gallery/' + photo.file + '.webp'" width="1200" height="1200" [alt]="photo.title" />
+            <figcaption>{{ photo.title }}</figcaption>
+        </figure>
+        <div class="controls">
+            <button type="button" class="prev" (click)="step(-1)" [attr.aria-label]="labels().prev">‹</button>
+            <button type="button" class="close" (click)="close()">{{ labels().close }}</button>
+            <button type="button" class="next" (click)="step(1)" [attr.aria-label]="labels().next">›</button>
+        </div>
+    }
+</dialog>

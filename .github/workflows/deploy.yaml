@@ -1,0 +1,60 @@
+name: Test and deploy
+
+on:
+    push:
+        branches: [master]
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - run: npm audit --audit-level=high
+            - run: npm test
+            - run: npm run build
+            - run: rm -f dist/tomek-market-page/browser/index.csr.html
+            - run: npx playwright install --with-deps chromium
+            - run: npm run e2e
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: site
+                  path: dist/tomek-market-page/browser
+                  if-no-files-found: error
+
+    deploy:
+        needs: test
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        runs-on: ubuntu-latest
+        concurrency: production
+        steps:
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: site
+                  path: site
+            - name: Sync to VPS
+              env:
+                  HOST: ${{ secrets.VPS_HOST }}
+                  USER_NAME: ${{ secrets.VPS_USER }}
+                  KEY: ${{ secrets.VPS_SSH_KEY }}
+                  KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+              run: |
+                  install -m 700 -d ~/.ssh
+                  printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+                  chmod 600 ~/.ssh/id_ed25519
+                  printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+                  # The key may only rsync into the site folder (forced rrsync command on the server), so "./" is that folder.
+                  # Never replace it with an unrestricted key: --delete would then wipe the home directory.
+                  rsync -rlz --delete --delay-updates --chmod=D755,F644 site/ "$USER_NAME@$HOST:./"
+            - name: Smoke test
+              run: curl -fsS --retry 5 --retry-all-errors https://kramtomka.irmo.pl/ | grep -q 'Kram Tomka'

@@ -1,0 +1,123 @@
+@font-face {
+    font-family: 'Playfair';
+    src: url('/fonts/playfair-bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Cedarville';
+    src: url('/fonts/cedarville.ttf') format('truetype');
+    font-display: swap;
+}
+
+:root {
+    --ink: #1f2433;
+    --linen: #f5efe2;
+    --linen-dark: #ebe1cb;
+    --madder: #96392b;
+    --brass: #dfbf84;
+    --brass-dark: #a8854a;
+    --radius: 4px;
+    --shadow: 0 6px 20px rgb(31 36 51 / 14%);
+    --font-heading: 'Playfair', Georgia, serif;
+    --font-hand: 'Cedarville', cursive;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+body {
+    margin: 0;
+    background: var(--linen);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+}
+img {
+    display: block;
+    max-width: 100%;
+}
+h1,
+h2 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    margin: 0;
+}
+:focus-visible {
+    outline: 3px solid var(--brass-dark);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(100% - 2rem, 70rem);
+    margin-inline: auto;
+}
+.narrow {
+    width: min(100% - 2rem, 46rem);
+    margin-inline: auto;
+}
+.section {
+    padding-block: 4rem;
+}
+.band {
+    width: 100%;
+}
+.highlight {
+    font-size: 1.2rem;
+    font-style: italic;
+    border-left: 4px solid var(--brass-dark);
+    padding-left: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    background: var(--madder);
+    color: var(--linen);
+    border: 2px solid var(--madder);
+    border-radius: var(--radius);
+    font-weight: 700;
+    text-decoration: none;
+}
+.btn:hover {
+    filter: brightness(1.15);
+}
+.btn-ghost {
+    background: transparent;
+    border-color: var(--brass);
+    color: var(--brass);
+}
+
+.skip-link {
+    position: absolute;
+    left: -999rem;
+}
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 30;
+    background: var(--linen);
+    padding: 0.5rem 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
