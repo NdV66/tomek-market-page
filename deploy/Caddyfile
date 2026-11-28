@@ -1,0 +1,20 @@
+# Block for /opt/stack/Caddyfile on the VPS. Files live in /opt/sites/kramtomka (/srv/kramtomka in the container).
+kramtomka.irmo.pl {
+	# Remove only at the public launch (see /opt/stack/README.md).
+	import noindex
+	root * /srv/kramtomka
+	encode zstd gzip
+
+	# /en is a prerendered directory: serve its index.html without a redirect
+	try_files {path} {path}/index.html /index.html
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	# Only the build output has content hashes in its file names
+	@hashed path_regexp \-[A-Z0-9]{8}\.(js|css)$
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+}

@@ -1,0 +1,83 @@
+<a class="skip-link" [href]="path() + '#main'">{{ t().nav.skip }}</a>
+<app-site-header [t]="t()" [path]="path()" />
+
+<main id="main" tabindex="-1">
+    <section class="hero">
+        <img
+            class="hero-bg"
+            src="img/bg.webp"
+            srcset="img/bg-800.webp 800w, img/bg.webp 1920w"
+            sizes="100vw"
+            alt=""
+            fetchpriority="high"
+        />
+        <img class="hero-logo" src="img/logo.webp" width="500" height="257" alt="" />
+        <h1 class="visually-hidden">{{ t().hero.title }}</h1>
+        <p class="hero-subtitle">{{ t().hero.subtitle }}</p>
+        <div class="actions">
+            <a class="btn" [href]="links.facebook" target="_blank" rel="noopener">{{ t().contact }}</a>
+            <a class="btn btn-ghost" [href]="links.youtube" target="_blank" rel="noopener">{{ t().follow }}</a>
+        </div>
+    </section>
+
+    <ul class="crafts container">
+        @for (craft of t().crafts; track craft.img) {
+            <li>
+                <img [src]="'img/' + craft.img + '.webp'" width="260" height="260" alt="" />
+                <h2>{{ craft.title }}</h2>
+            </li>
+        }
+    </ul>
+
+    <section id="about" class="section narrow">
+        <app-section-title [text]="t().about.title" />
+        <p [innerHTML]="t().about.description"></p>
+        <p>{{ t().about.preSummary }}</p>
+        <p class="highlight">{{ t().about.summary }}</p>
+    </section>
+
+    <section class="section container together">
+        <div>
+            <app-section-title [text]="t().together.title" />
+            <p>{{ t().together.description }}</p>
+            <p class="highlight">{{ t().together.summary }}</p>
+            <a class="btn" [href]="links.facebook" target="_blank" rel="noopener">{{ t().contact }}</a>
+        </div>
+        <figure>
+            <img
+                src="img/bg2.webp"
+                srcset="img/bg2-800.webp 800w, img/bg2.webp 1920w"
+                sizes="(min-width: 900px) 1100px, 200vw"
+                loading="lazy"
+                [alt]="t().together.imgDescription"
+            />
+            <figcaption>{{ t().together.imgDescription }}</figcaption>
+        </figure>
+    </section>
+
+    <section id="work" class="section band">
+        <div class="narrow">
+            <app-section-title [text]="t().work.title" />
+            <p [innerHTML]="t().work.description"></p>
+            <ol class="steps">
+                @for (step of t().work.steps; track $index) {
+                    <li>{{ step }}</li>
+                }
+            </ol>
+            <p class="highlight">{{ t().work.summary }}</p>
+        </div>
+    </section>
+
+    <section id="gallery" class="section container">
+        <app-section-title [text]="t().gallery.title" />
+        <p>{{ t().gallery.description }}</p>
+        <app-gallery [labels]="t().gallery" />
+        <p class="center">
+            <a class="btn" [href]="links.facebook" target="_blank" rel="noopener">{{ t().gallery.action }}</a>
+        </p>
+    </section>
+
+    <p class="see-you container">{{ t().seeYou }}</p>
+</main>
+
+<app-site-footer [t]="t()" />

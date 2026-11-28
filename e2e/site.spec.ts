@@ -1,0 +1,73 @@
+import { expect, Page, test } from '@playwright/test';
+
+async function collectProblems(page: Page) {
+    const problems: string[] = [];
+    page.on('pageerror', (error) => problems.push(error.message));
+    page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
+    page.on('response', (response) => response.status() >= 400 && problems.push(response.url()));
+    return problems;
+}
+
+for (const { path, lang, heading } of [
+    { path: '/', lang: 'pl', heading: 'Kram Tomka' },
+    { path: '/en', lang: 'en', heading: "Tomek's Stall" },
+]) {
+    test(`${path} is prerendered and loads without errors`, async ({ page, request }) => {
+        const html = await (await request.get(path)).text();
+        expect(html).toContain(`lang="${lang}"`);
+        expect(html).toContain(heading);
+
+        const problems = await collectProblems(page);
+        await page.goto(path, { waitUntil: 'networkidle' });
+
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+        expect(problems).toEqual([]);
+    });
+
+    test(`${path} does not scroll sideways`, async ({ page }) => {
+        await page.goto(path);
+
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(overflow).toBeLessThanOrEqual(0);
+    });
+}
+
+test('switches language', async ({ page }) => {
+    await page.goto('/');
+
+    await page.getByRole('link', { name: 'English version' }).click();
+    await expect(page).toHaveURL('/en');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText("Tomek's Stall");
+
+    await page.getByRole('link', { name: 'Polska wersja' }).click();
+    await expect(page).toHaveURL('/');
+});
+
+test('navigation does not hide the section under the sticky header', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    await page.getByRole('navigation').getByRole('link', { name: 'Projekty' }).click();
+
+    const heading = page.getByRole('heading', { name: 'Moje projekty' });
+    await expect(heading).toBeInViewport();
+    await expect
+        .poll(async () => {
+            const header = (await page.locator('app-site-header').boundingBox())!;
+            return (await heading.boundingBox())!.y - (header.y + header.height);
+        })
+        .toBeGreaterThanOrEqual(0);
+});
+
+test('gallery opens, moves and closes with the keyboard', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const dialog = page.getByRole('dialog');
+
+    await page.getByRole('button', { name: /Pasek z klamrą/ }).click();
+    await expect(dialog).toContainText('Pasek z klamrą');
+
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog).toContainText('Duży sakson');
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+});

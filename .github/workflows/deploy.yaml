@@ -1,0 +1,60 @@
+name: Test and deploy
+
+on:
+    push:
+        branches: [master]
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci
+            - run: npm test
+            - run: npm run build
+            - run: npx playwright install --with-deps chromium
+            - run: npm run e2e
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: site
+                  path: dist/tomek-market-page/browser
+                  if-no-files-found: error
+
+    deploy:
+        needs: test
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        runs-on: ubuntu-latest
+        concurrency: production
+        steps:
+            - uses: actions/download-artifact@v4
+              with:
+                  name: site
+                  path: site
+            - name: Sync to VPS
+              env:
+                  HOST: ${{ secrets.VPS_HOST }}
+                  USER_NAME: ${{ secrets.VPS_USER }}
+                  KEY: ${{ secrets.VPS_SSH_KEY }}
+                  KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+                  TARGET: ${{ secrets.VPS_PATH }}
+              run: |
+                  # rsync --delete wipes the target, so refuse anything that is not clearly this site's folder
+                  case "$TARGET" in
+                      /*kramtomka*) ;;
+                      *) echo "VPS_PATH must be an absolute path containing 'kramtomka'"; exit 1 ;;
+                  esac
+                  install -m 700 -d ~/.ssh
+                  printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+                  chmod 600 ~/.ssh/id_ed25519
+                  printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+                  rsync -rlz --delete --delay-updates --chmod=D755,F644 site/ "$USER_NAME@$HOST:$TARGET/"
+            - name: Smoke test
+              run: curl -fsS --retry 5 --retry-all-errors https://kramtomka.irmo.pl/ | grep -q 'Kram Tomka'
