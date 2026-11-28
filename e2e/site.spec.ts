@@ -48,14 +48,22 @@ test('navigation does not hide the section under the sticky header', async ({ pa
 
     await page.getByRole('navigation').getByRole('link', { name: 'Projekty' }).click();
 
-    const heading = page.getByRole('heading', { name: 'Moje projekty' });
-    await expect(heading).toBeInViewport();
-    await expect
-        .poll(async () => {
-            const header = (await page.locator('app-site-header').boundingBox())!;
-            return (await heading.boundingBox())!.y - (header.y + header.height);
-        })
-        .toBeGreaterThanOrEqual(0);
+    // measure only once the smooth scroll has stopped
+    await page.waitForFunction(
+        () => {
+            const state = window as unknown as { lastY?: number };
+            const stopped = window.scrollY > 0 && window.scrollY === state.lastY;
+            state.lastY = window.scrollY;
+            return stopped;
+        },
+        undefined,
+        { polling: 250 },
+    );
+
+    const header = (await page.locator('app-site-header').boundingBox())!;
+    const section = (await page.locator('#gallery').boundingBox())!;
+    expect(section.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+    await expect(page.getByRole('heading', { name: 'Moje projekty' })).toBeInViewport();
 });
 
 test('gallery opens, moves and closes with the keyboard', async ({ page }) => {
