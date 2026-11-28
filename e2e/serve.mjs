@@ -12,6 +12,8 @@ const types = {
     '.jpg': 'image/jpeg',
     '.ico': 'image/x-icon',
     '.ttf': 'font/ttf',
+    '.txt': 'text/plain; charset=utf-8',
+    '.xml': 'application/xml',
 };
 
 // Security headers come from the production config

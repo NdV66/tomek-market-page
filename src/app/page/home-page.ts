@@ -43,12 +43,33 @@ export class HomePage {
             meta.updateTag({ property: 'og:url', content: url });
             meta.updateTag({ property: 'og:image', content: `${SITE_URL}/img/og.jpg` });
 
-            let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-            if (!canonical) {
-                canonical = document.head.appendChild(document.createElement('link'));
-                canonical.rel = 'canonical';
+            // Server-rendered elements are reused in the browser, so look them up before creating
+            const head = (selector: string, tag: string, attributes: Record<string, string>) => {
+                const element =
+                    document.head.querySelector(selector) ?? document.head.appendChild(document.createElement(tag));
+                Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+                return element;
+            };
+
+            head('link[rel="canonical"]', 'link', { rel: 'canonical', href: url });
+            for (const [hreflang, path] of Object.entries({ pl: '/', en: '/en', 'x-default': '/' })) {
+                head(`link[hreflang="${hreflang}"]`, 'link', { rel: 'alternate', hreflang, href: SITE_URL + path });
             }
-            canonical.setAttribute('href', url);
+
+            head('script[type="application/ld+json"]', 'script', { type: 'application/ld+json' }).textContent =
+                JSON.stringify({
+                    '@context': 'https://schema.org',
+                    '@type': 'Organization',
+                    name: 'Kram Tomka',
+                    alternateName: "Tomek's Stall",
+                    url: `${SITE_URL}/`,
+                    logo: `${SITE_URL}/img/logo.webp`,
+                    description: seo.description,
+                    email: LINKS.email,
+                    address: { '@type': 'PostalAddress', addressLocality: 'Zielona Góra', addressCountry: 'PL' },
+                    areaServed: 'Worldwide',
+                    sameAs: [LINKS.facebook, LINKS.youtube],
+                });
         });
     }
 }

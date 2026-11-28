@@ -2,9 +2,9 @@ import { Translations } from './translations';
 
 export const EN: Translations = {
     meta: {
-        title: "Tomek's Stall: craft and historical reenactment",
+        title: "Tomek's Stall: historical tents and jewelry made to order",
         description:
-            'Historical tents, jewelry and woodworking made to order. Accurate recreations of the Middle Ages and the 18th century.',
+            'Historical tents, brass pins, leatherwork and woodworking made to order in Zielona Góra, Poland. Worldwide shipping.',
     },
     nav: {
         label: 'Main navigation',
@@ -24,7 +24,7 @@ export const EN: Translations = {
         { title: 'Woodworking', img: 'craft3' },
     ],
     about: {
-        title: 'Hello!',
+        title: "Hello! I'm a craftsman and reenactor",
         description:
             'My name is <strong>Tomek</strong>, and I am a <strong>craftsman</strong> and <strong>historical reenactor</strong>. My adventure with the world of historical reconstruction has been going on for quite some time, since 2008. I had my first contact with this extraordinary hobby in Świebodzin, my hometown. This small town in the Lubusz Voivodeship in western Poland has a lot to offer: numerous monuments and rich museum collections. So it’s no wonder that I quickly discovered new interests. Over time, I started repairing and creating my own equipment, and the <strong>passion for craftsmanship</strong> remains with me to this day.',
         preSummary:
@@ -33,16 +33,16 @@ export const EN: Translations = {
             'Craftsman, reenactor and engineer: these are the words that describe me best. I specialize mainly in the accurate recreation of two fascinating eras: the Middle Ages (especially the period around the Battle of Grunwald) and 18th-century America.',
     },
     together: {
-        title: "Let's make something together!",
+        title: 'Historical crafts made to order',
         description:
             'Are you thinking about a new idea? There was this beautiful jade pin at the museum, and you can’t stop thinking about it? Or maybe you need new arrows? No challenge is too big for me. My projects cover various fields: from precisely hafting an axe to sewing a large tent. Let me know, and together we will create something wonderful.',
         summary: 'A new tent or frame? Pins for a scarf? Or maybe a fibula? Nothing is impossible for me.',
         imgDescription: 'My private pavilion tent after refurbishment, 2023.',
     },
     work: {
-        title: 'How do I work?',
+        title: 'How ordering works',
         description:
-            'First of all, <strong>professionally</strong>. At every stage, I care about the <strong>quality</strong> of my work and follow the old rule that the <strong>durability and quality</strong> of products are a craftsman’s best business card. Your project will be in good hands! I also care about smooth communication, so I often keep you posted about progress and further plans.',
+            'First of all, <strong>professionally</strong>. At every stage, I care about the <strong>quality</strong> of my work and follow the old rule that the <strong>durability and quality</strong> of products are a craftsman’s best business card. Your project will be in good hands! I also care about smooth communication, so I often keep you posted about progress and further plans. I work in Zielona Góra, Poland, and ship worldwide.',
         steps: [
             'Preliminary estimate based on the information provided',
             'Acceptance of the preliminary estimate and an approximate start date',
@@ -52,7 +52,7 @@ export const EN: Translations = {
         ],
     },
     gallery: {
-        title: 'Meet my projects',
+        title: 'Historical tents, jewelry and woodwork',
         description:
             'Here are some photos of my projects at various stages. If you are curious about their further history, be sure to check out my Facebook.',
         action: 'See more',
@@ -67,12 +67,12 @@ export const EN: Translations = {
             { file: 4, title: 'Brass pins with natural river pearl' },
             { file: 5, title: 'Brass pins with natural red jade' },
             { file: 6, title: 'Hub and rope tensioners for a historical tent' },
-            { file: 7, title: 'Belt with buckle' },
-            { file: 8, title: 'Large Saxon tent, 4 m × 7 m' },
-            { file: 9, title: 'Sewing a waterskin' },
+            { file: 7, title: 'Historical leather belt with buckle' },
+            { file: 8, title: 'Historical Saxon tent, 4 m × 7 m' },
+            { file: 9, title: 'Sewing a leather waterskin' },
             { file: 10, title: 'Leather grommet sewn onto a tent' },
             { file: 11, title: 'Brass pins with natural stones' },
-            { file: 12, title: '18th-century trapper tents' },
+            { file: 12, title: '18th-century trapper tents (reconstruction)' },
         ],
     },
     seeYou: 'See you at the next reenactment event!',
