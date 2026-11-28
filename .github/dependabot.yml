@@ -7,6 +7,16 @@ updates:
       groups:
           angular:
               patterns: ['@angular/*']
+      ignore:
+          # Angular majors need `ng update` with its migrations, so do them by hand
+          - dependency-name: '@angular/*'
+            update-types: ['version-update:semver-major']
+          # Angular decides which TypeScript it supports
+          - dependency-name: typescript
+            update-types: ['version-update:semver-major', 'version-update:semver-minor']
+          # Should follow the Node version used in CI
+          - dependency-name: '@types/node'
+            update-types: ['version-update:semver-major']
     - package-ecosystem: github-actions
       directory: /
       schedule:
