@@ -107,3 +107,7 @@ test('is ready for search engines', async ({ page, request }) => {
     await expect(page.locator('link[hreflang]')).toHaveCount(3);
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
 });
+
+test('keeps the Search Console verification tag', async ({ request }) => {
+    expect(await (await request.get('/')).text()).toContain('name="google-site-verification"');
+});
