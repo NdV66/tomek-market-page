@@ -10,7 +10,7 @@ Static site: no backend, forms, accounts, cookies or third-party scripts. Based 
 | A04 Design | No user input and nothing stored | keep it that way, or revisit this list |
 | A05 Misconfiguration | Security headers, no `Server` header, clickjacking blocked | `deploy/Caddyfile` |
 | A06 Vulnerable components | `npm audit` in CI, Dependabot | workflow, `.github/dependabot.yml` |
-| A07 Authentication | Nothing to log in to on the site | deploy access: SSH keys only |
+| A07 Authentication | Nothing to log in to on the site | deploy access: SSH keys only; the CI key can only write to the site folder |
 | A08 Integrity | Lockfile with `npm ci`; actions pinned to commit SHA; read-only workflow token | workflow |
 | A09 Logging | Server logs only | not monitored |
 | A10 SSRF | No server-side requests | not applicable |

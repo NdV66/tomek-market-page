@@ -48,17 +48,13 @@ jobs:
                   USER_NAME: ${{ secrets.VPS_USER }}
                   KEY: ${{ secrets.VPS_SSH_KEY }}
                   KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
-                  TARGET: ${{ secrets.VPS_PATH }}
               run: |
-                  # rsync --delete wipes the target, so refuse anything that is not clearly this site's folder
-                  case "$TARGET" in
-                      /*kramtomka*) ;;
-                      *) echo "VPS_PATH must be an absolute path containing 'kramtomka'"; exit 1 ;;
-                  esac
                   install -m 700 -d ~/.ssh
                   printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
                   chmod 600 ~/.ssh/id_ed25519
                   printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-                  rsync -rlz --delete --delay-updates --chmod=D755,F644 site/ "$USER_NAME@$HOST:$TARGET/"
+                  # The key may only rsync into the site folder (forced rrsync command on the server), so "./" is that folder.
+                  # Never replace it with an unrestricted key: --delete would then wipe the home directory.
+                  rsync -rlz --delete --delay-updates --chmod=D755,F644 site/ "$USER_NAME@$HOST:./"
             - name: Smoke test
               run: curl -fsS --retry 5 --retry-all-errors https://kramtomka.irmo.pl/ | grep -q 'Kram Tomka'

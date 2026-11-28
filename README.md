@@ -34,4 +34,5 @@ A push to `master` runs the tests and then syncs the build to the VPS (`.github/
 One-time setup:
 
 1. On the VPS create `/opt/sites/kramtomka` and add the block from `deploy/Caddyfile` to `/opt/stack/Caddyfile`, then validate and reload Caddy (see `/opt/stack/README.md`).
-2. Add repository secrets: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (a dedicated deploy key), `VPS_KNOWN_HOSTS` (output of `ssh-keyscan <host>`, verified), `VPS_PATH` (`/opt/sites/kramtomka`).
+2. Create a deploy key and add it to `~/.ssh/authorized_keys` on the VPS as `restrict,command="/usr/bin/rrsync -wo /opt/sites/kramtomka" ssh-ed25519 ...`.
+3. Add repository secrets: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (that key), `VPS_KNOWN_HOSTS` (verified host key line).
