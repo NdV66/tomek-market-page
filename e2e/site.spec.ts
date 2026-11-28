@@ -93,3 +93,17 @@ test('answers 404 for files that do not exist', async ({ request }) => {
         expect((await request.get(path)).status(), path).toBe(404);
     }
 });
+
+test('is ready for search engines', async ({ page, request }) => {
+    expect(await (await request.get('/robots.txt')).text()).toContain('/sitemap.xml');
+    expect(await (await request.get('/sitemap.xml')).text()).toContain('<loc>https://kramtomka.irmo.pl/en</loc>');
+
+    // in the prerendered HTML, and not duplicated by the browser
+    const html = await (await request.get('/')).text();
+    expect(html).toContain('hreflang="en"');
+    expect(html).toContain('application/ld+json');
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator('link[hreflang]')).toHaveCount(3);
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+});

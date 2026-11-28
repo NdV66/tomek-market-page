@@ -27,6 +27,24 @@ describe('HomePage', () => {
         expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
     });
 
+    it('describes both language versions and the stall to search engines', async () => {
+        await render('en');
+
+        const alternates = [...document.head.querySelectorAll('link[rel="alternate"]')].map((link) => [
+            link.getAttribute('hreflang'),
+            link.getAttribute('href'),
+        ]);
+        expect(alternates).toEqual([
+            ['pl', `${SITE_URL}/`],
+            ['en', `${SITE_URL}/en`],
+            ['x-default', `${SITE_URL}/`],
+        ]);
+
+        const data = document.head.querySelectorAll('script[type="application/ld+json"]');
+        expect(data).toHaveLength(1);
+        expect(JSON.parse(data[0].textContent!).sameAs).toEqual([LINKS.facebook, LINKS.youtube]);
+    });
+
     it('has the sections the navigation points to', async () => {
         const page = await render('pl');
 
