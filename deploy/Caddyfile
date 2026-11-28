@@ -6,12 +6,19 @@ kramtomka.irmo.pl {
 	encode zstd gzip
 
 	# /en is a prerendered directory: serve its index.html without a redirect
-	try_files {path} {path}/index.html /index.html
+	try_files {path} {path}/index.html
 	file_server
 
+	# e2e/serve.mjs reads this block, so the tests run with the same headers
 	header {
-		X-Content-Type-Options nosniff
-		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+		Strict-Transport-Security "max-age=86400"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
 	}
 
 	# Only the build output has content hashes in its file names

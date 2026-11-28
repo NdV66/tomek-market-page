@@ -79,3 +79,17 @@ test('gallery opens, moves and closes with the keyboard', async ({ page }) => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
 });
+
+test('sends security headers', async ({ request }) => {
+    const headers = (await request.get('/')).headers();
+
+    expect(headers['content-security-policy']).toContain("default-src 'self'");
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['strict-transport-security']).toBeTruthy();
+});
+
+test('answers 404 for files that do not exist', async ({ request }) => {
+    for (const path of ['/.env', '/.git/config', '/nope.js']) {
+        expect((await request.get(path)).status(), path).toBe(404);
+    }
+});

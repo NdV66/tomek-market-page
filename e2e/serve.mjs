@@ -14,6 +14,11 @@ const types = {
     '.ttf': 'font/ttf',
 };
 
+// Security headers come from the production config
+const caddyfile = await readFile(join(import.meta.dirname, '../deploy/Caddyfile'), 'utf8');
+const block = caddyfile.match(/\theader \{\r?\n([\s\S]*?)\r?\n\t\}/)[1];
+const securityHeaders = Object.fromEntries([...block.matchAll(/^\t\t([\w-]+) "(.*)"/gm)].map(([, k, v]) => [k, v]));
+
 const isFile = (path) =>
     stat(path).then(
         (s) => s.isFile(),
@@ -22,11 +27,14 @@ const isFile = (path) =>
 
 createServer(async (req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
-    const candidates = [join(root, path), join(root, path, 'index.html'), join(root, 'index.html')];
+    const candidates = [join(root, path), join(root, path, 'index.html')];
 
     for (const file of candidates) {
         if (await isFile(file)) {
-            res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
+            res.writeHead(200, {
+                ...securityHeaders,
+                'content-type': types[extname(file)] ?? 'application/octet-stream',
+            });
             return res.end(await readFile(file));
         }
     }
